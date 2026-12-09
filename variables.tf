@@ -19,6 +19,10 @@ Optional:
         - db_paths (required)
         - on_demand (optional)
         - volume_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -39,6 +43,11 @@ EOT
       on_demand   = optional(bool)
       volume_name = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

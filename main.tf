@@ -22,5 +22,14 @@ resource "aws_finspace_kx_dataview" "finspace_kx_dataviews" {
       volume_name = segment_configurations.value.volume_name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
